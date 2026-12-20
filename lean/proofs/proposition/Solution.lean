@@ -2,7 +2,7 @@ import Target
 import PrimeCirculant
 
 theorem wishpool_solution : wishpool_target_prop := by
-  rw [CompleteIncompatibility.frozen]
+  change ∀ d : ℕ, 2 ≤ d → (CompleteIncompatibility.Universal d ↔ d = 2 ∨ d = 3 ∨ d = 5)
   intro d hd
   constructor
   · intro hU

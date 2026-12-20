@@ -16,9 +16,6 @@ def Universal (d : ℕ) : Prop :=
   ∀ a b : BasisOf d, Unbiased a b → ∀ S T : Finset (Fin d), S.card+T.card ≤ d →
     CoordinateSpan a S ⊓ CoordinateSpan b T = ⊥
 
-theorem frozen : wishpool_target_prop ↔
-    ∀ d : ℕ, 2 ≤ d → (Universal d ↔ d=2 ∨ d=3 ∨ d=5) := Iff.rfl
-
 lemma mem_coordinateSpan_iff {d : ℕ} (b : BasisOf d) (S : Finset (Fin d)) (v : Space d) :
     v ∈ CoordinateSpan b S ↔ ∀ i, i ∉ S → b.repr v i = 0 := by
   change v ∈ Submodule.span ℂ (b.toBasis '' (↑S : Set (Fin d))) ↔ _
